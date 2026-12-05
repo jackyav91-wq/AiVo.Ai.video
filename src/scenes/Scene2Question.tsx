@@ -10,6 +10,7 @@ import { COLORS, FONT_LABEL } from "../theme";
 import { StaticNoise } from "../components/StaticNoise";
 import { Sticker } from "../components/Sticker";
 import { Sfx } from "../components/Sfx";
+import { CheckIcon } from "../components/Arrow";
 import { sec } from "../scenes";
 
 export const Scene2Question: React.FC = () => {
@@ -72,7 +73,11 @@ export const Scene2Question: React.FC = () => {
       {t >= sec(2.5) && (
         <Sticker
           appearFrame={Math.round(sec(2.5) * fps)}
-          text="✓ Oddiy tilda"
+          text={
+            <>
+              <CheckIcon size={34} color="#0B3D1E" /> Oddiy tilda
+            </>
+          }
           bg={`linear-gradient(180deg, #8CF5A8, ${COLORS.green})`}
           color="#0B3D1E"
           top={150}

@@ -76,10 +76,21 @@ export const Scene4Drawing: React.FC = () => {
           fontSize: 34,
           color: COLORS.cyan,
           whiteSpace: "pre-wrap",
+          display: "flex",
+          alignItems: "center",
         }}
       >
-        {TERMINAL_TEXT.slice(0, charsShown)}
-        {cursorBlink ? "\u2588" : " "}
+        <span>{TERMINAL_TEXT.slice(0, charsShown)}</span>
+        <span
+          style={{
+            display: "inline-block",
+            width: "0.55em",
+            height: "0.85em",
+            marginLeft: 2,
+            background: COLORS.cyan,
+            opacity: cursorBlink ? 1 : 0,
+          }}
+        />
       </div>
 
       {/* Step counter */}

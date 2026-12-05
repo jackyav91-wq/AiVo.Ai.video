@@ -1,179 +1,114 @@
-import { sec } from "./scenes";
+// Auto-generated from real voiceover pause/speech-segment detection
+// (ffmpeg silencedetect on public/assets/voiceover.wav), so each caption
+// chunk's start/end lines up with when that phrase is actually spoken,
+// instead of a naive even split across each scene's fixed time window.
+// Timestamps below are REAL seconds already (no further SCALE needed).
 
 export interface CaptionChunk {
   text: string;
-  start: number; // seconds, ORIGINAL 90s scenario timing (scaled automatically)
-  end: number;
+  start: number; // real seconds
+  end: number; // real seconds
   keyword?: boolean;
 }
 
-// Timings below are even subdivisions of each scene's original-scenario window.
-// Adjust `start`/`end` per chunk once the voiceover is final; everything is
-// expressed in the original 90s timeline and auto-scaled to the real 105.3s audio.
+export const scaledCaptions: CaptionChunk[] = [
+  // Scene: hook
+  { text: "Bu rasmni AI", start: 0.000, end: 0.720 },
+  { text: "o\u2018n soniyada", start: 0.720, end: 1.440, keyword: true },
+  { text: "chizdi.", start: 1.610, end: 1.951 },
+  { text: "Lekin u chizishni", start: 1.951, end: 2.780 },
+  { text: "mana shundan \u2014", start: 3.580, end: 4.250 },
+  { text: "tartibsiz", start: 4.250, end: 4.680, keyword: true },
+  { text: "nuqtalardan", start: 5.170, end: 5.730, keyword: true },
+  { text: "boshlagan.", start: 6.140, end: 7.850 },
 
-const evenly = (
-  words: { text: string; keyword?: boolean }[],
-  from: number,
-  to: number,
-): CaptionChunk[] => {
-  const span = (to - from) / words.length;
-  return words.map((w, i) => ({
-    text: w.text,
-    keyword: w.keyword,
-    start: from + i * span,
-    end: from + (i + 1) * span,
-  }));
-};
+  // Scene: question
+  { text: "AI rasmni", start: 9.050, end: 9.189 },
+  { text: "qanday chizadi?", start: 9.189, end: 9.420 },
+  { text: "Oddiy tilda", start: 9.810, end: 10.435, keyword: true },
+  { text: "tushuntiraman.", start: 10.435, end: 11.230 },
 
-export const captions: CaptionChunk[] = [
-  // Scene 1 — Hook (0–6s)
-  ...evenly(
-    [
-      { text: "Bu rasmni AI" },
-      { text: "o\u2018n soniyada", keyword: true },
-      { text: "chizdi." },
-      { text: "Lekin u chizishni" },
-      { text: "mana shundan \u2014" },
-      { text: "tartibsiz", keyword: true },
-      { text: "nuqtalardan", keyword: true },
-      { text: "boshlagan." },
-    ],
-    0,
-    6,
-  ),
+  // Scene: learning
+  { text: "AI millionlab", start: 11.940, end: 14.640, keyword: true },
+  { text: "rasmlarni izohi bilan", start: 14.890, end: 16.400 },
+  { text: "ko\u2018rgan.", start: 16.540, end: 17.560 },
+  { text: "Lekin eng muhimi \u2014", start: 18.300, end: 18.580 },
+  { text: "u bitta mahoratni", start: 18.740, end: 19.390 },
+  { text: "o\u2018rgangan:", start: 19.780, end: 20.150 },
+  { text: "nuqtalarga ko\u2018milgan", start: 20.330, end: 21.480 },
+  { text: "rasmni", start: 22.170, end: 23.810 },
+  { text: "qadamma-qadam", start: 24.180, end: 25.700 },
+  { text: "tozalash.", start: 26.620, end: 28.070, keyword: true },
 
-  // Scene 2 — Question (6–10s)
-  ...evenly(
-    [
-      { text: "AI rasmni" },
-      { text: "qanday chizadi?" },
-      { text: "Oddiy tilda", keyword: true },
-      { text: "tushuntiraman." },
-    ],
-    6,
-    10,
-  ),
+  // Scene: drawing
+  { text: "Siz matn yozasiz.", start: 28.630, end: 29.162 },
+  { text: "AI esa", start: 29.162, end: 29.350 },
+  { text: "tartibsiz nuqtalardan", start: 29.500, end: 30.655, keyword: true },
+  { text: "boshlaydi", start: 30.655, end: 31.150 },
+  { text: "va har qadamda", start: 31.440, end: 32.124 },
+  { text: "ularni ozgina", start: 32.124, end: 32.760 },
+  { text: "tartibga soladi.", start: 33.060, end: 34.320 },
+  { text: "Sizning matningiz", start: 35.120, end: 36.370 },
+  { text: "unga yo\u2018l ko\u2018rsatadi:", start: 36.610, end: 37.430, keyword: true },
+  { text: "qayerda qizil rang,", start: 38.030, end: 39.190 },
+  { text: "qayerda odam,", start: 39.590, end: 40.610 },
+  { text: "qayerda bino", start: 40.770, end: 42.600 },
+  { text: "bo\u2018lishi kerak.", start: 43.360, end: 44.710 },
+  { text: "O\u2018nlab qadamdan keyin \u2014", start: 45.080, end: 45.890 },
+  { text: "tayyor rasm.", start: 46.790, end: 47.540, keyword: true },
 
-  // Scene 3 — Learning (10–24s)
-  ...evenly(
-    [
-      { text: "AI millionlab", keyword: true },
-      { text: "rasmlarni izohi bilan" },
-      { text: "ko\u2018rgan." },
-      { text: "Lekin eng muhimi \u2014" },
-      { text: "u bitta mahoratni" },
-      { text: "o\u2018rgangan:" },
-      { text: "nuqtalarga ko\u2018milgan" },
-      { text: "rasmni" },
-      { text: "qadamma-qadam" },
-      { text: "tozalash.", keyword: true },
-    ],
-    10,
-    24,
-  ),
+  // Scene: chance
+  { text: "Bir qiziq narsa:", start: 47.930, end: 48.511 },
+  { text: "bir xil matnni", start: 48.511, end: 49.020 },
+  { text: "ikki marta yozsangiz,", start: 49.150, end: 49.866 },
+  { text: "ikki xil rasm", start: 49.866, end: 50.310, keyword: true },
+  { text: "chiqadi.", start: 50.590, end: 51.132 },
+  { text: "Nega?", start: 51.132, end: 51.470 },
+  { text: "Chunki har safar", start: 52.300, end: 52.421 },
+  { text: "boshlang\u2018ich nuqtalar", start: 52.421, end: 52.580 },
+  { text: "boshqacha bo\u2018ladi.", start: 53.350, end: 54.640 },
+  { text: "Nuqtalar boshqa \u2014", start: 54.800, end: 56.700, keyword: true },
+  { text: "rasm ham boshqa.", start: 57.490, end: 59.650 },
+  { text: "Shuning uchun", start: 60.480, end: 61.940 },
+  { text: "natija yoqmasa,", start: 62.190, end: 62.830 },
+  { text: "qayta bosing:", start: 63.240, end: 63.680, keyword: true },
+  { text: "AI yangi nuqtalardan", start: 63.950, end: 65.050 },
+  { text: "yangi rasm chizadi.", start: 65.230, end: 66.340 },
 
-  // Scene 4 — Drawing (24–40s)
-  ...evenly(
-    [
-      { text: "Siz matn yozasiz." },
-      { text: "AI esa" },
-      { text: "tartibsiz nuqtalardan", keyword: true },
-      { text: "boshlaydi" },
-      { text: "va har qadamda" },
-      { text: "ularni ozgina" },
-      { text: "tartibga soladi." },
-      { text: "Sizning matningiz" },
-      { text: "unga yo\u2018l ko\u2018rsatadi:", keyword: true },
-      { text: "qayerda qizil rang," },
-      { text: "qayerda odam," },
-      { text: "qayerda bino" },
-      { text: "bo\u2018lishi kerak." },
-      { text: "O\u2018nlab qadamdan keyin \u2014" },
-      { text: "tayyor rasm.", keyword: true },
-    ],
-    24,
-    40,
-  ),
+  // Scene: mistake
+  { text: "Unda nega AI", start: 67.380, end: 67.773 },
+  { text: "ba\u2019zan", start: 67.773, end: 67.970 },
+  { text: "oltita barmoq", start: 68.230, end: 69.190, keyword: true },
+  { text: "chizadi?", start: 69.190, end: 69.780 },
+  { text: "Chunki u", start: 69.910, end: 70.233 },
+  { text: "\u201cqo\u2018lda beshta barmoq", start: 70.233, end: 71.080 },
+  { text: "bo\u2018ladi\u201d degan", start: 71.910, end: 72.185 },
+  { text: "qoidani bilmaydi.", start: 72.185, end: 72.520, keyword: true },
+  { text: "U faqat", start: 72.730, end: 73.717 },
+  { text: "o\u2018xshashlikni", start: 73.717, end: 75.550, keyword: true },
+  { text: "eslab qolgan.", start: 76.170, end: 76.396 },
+  { text: "Suratlarda esa", start: 76.396, end: 76.640 },
+  { text: "qo\u2018llar har xil:", start: 76.940, end: 77.622 },
+  { text: "yarmi yashiringan,", start: 77.622, end: 78.390 },
+  { text: "bir-biriga chalkashgan.", start: 79.060, end: 80.650 },
+  { text: "Shuning uchun adashadi.", start: 81.020, end: 83.680 },
 
-  // Scene 5 — Chance (40–56s)
-  ...evenly(
-    [
-      { text: "Bir qiziq narsa:" },
-      { text: "bir xil matnni" },
-      { text: "ikki marta yozsangiz," },
-      { text: "ikki xil rasm", keyword: true },
-      { text: "chiqadi." },
-      { text: "Nega?" },
-      { text: "Chunki har safar" },
-      { text: "boshlang\u2018ich nuqtalar" },
-      { text: "boshqacha bo\u2018ladi." },
-      { text: "Nuqtalar boshqa \u2014", keyword: true },
-      { text: "rasm ham boshqa." },
-      { text: "Shuning uchun" },
-      { text: "natija yoqmasa," },
-      { text: "qayta bosing:", keyword: true },
-      { text: "AI yangi nuqtalardan" },
-      { text: "yangi rasm chizadi." },
-    ],
-    40,
-    56,
-  ),
+  // Scene: summary
+  { text: "Xulosa:", start: 83.820, end: 84.077 },
+  { text: "AI rasmni chizmaydi \u2014", start: 84.077, end: 84.850 },
+  { text: "tartibsiz nuqtalardan", start: 85.750, end: 86.140, keyword: true },
+  { text: "tozalab chiqaradi.", start: 86.880, end: 87.320 },
+  { text: "Matningiz unga", start: 87.590, end: 88.640 },
+  { text: "yo\u2018l ko\u2018rsatadi,", start: 88.980, end: 91.060, keyword: true },
+  { text: "nuqtalar esa", start: 91.730, end: 93.440 },
+  { text: "har safar yangi rasm beradi.", start: 93.930, end: 95.330 },
+  { text: "Sizga qaysi biri", start: 95.630, end: 96.680 },
+  { text: "yangilik bo\u2018ldi?", start: 97.730, end: 98.180 },
+  { text: "Izohda raqamini", start: 98.370, end: 99.490, keyword: true },
+  { text: "yozing.", start: 100.230, end: 101.450 },
 
-  // Scene 6 — Mistake (56–71s)
-  ...evenly(
-    [
-      { text: "Unda nega AI" },
-      { text: "ba\u2019zan" },
-      { text: "oltita barmoq", keyword: true },
-      { text: "chizadi?" },
-      { text: "Chunki u" },
-      { text: "\u201cqo\u2018lda beshta barmoq" },
-      { text: "bo\u2018ladi\u201d degan" },
-      { text: "qoidani bilmaydi.", keyword: true },
-      { text: "U faqat" },
-      { text: "o\u2018xshashlikni", keyword: true },
-      { text: "eslab qolgan." },
-      { text: "Suratlarda esa" },
-      { text: "qo\u2018llar har xil:" },
-      { text: "yarmi yashiringan," },
-      { text: "bir-biriga chalkashgan." },
-      { text: "Shuning uchun adashadi." },
-    ],
-    56,
-    71,
-  ),
+  // Scene: outro
+  { text: "AiVo \u2014", start: 102.320, end: 104.030 },
+  { text: "AI\u2019ni oddiy tilda.", start: 104.400, end: 105.090 },
 
-  // Scene 7 — Summary (71–86s)
-  ...evenly(
-    [
-      { text: "Xulosa:" },
-      { text: "AI rasmni chizmaydi \u2014" },
-      { text: "tartibsiz nuqtalardan", keyword: true },
-      { text: "tozalab chiqaradi." },
-      { text: "Matningiz unga" },
-      { text: "yo\u2018l ko\u2018rsatadi,", keyword: true },
-      { text: "nuqtalar esa" },
-      { text: "har safar yangi rasm beradi." },
-      { text: "Sizga qaysi biri" },
-      { text: "yangilik bo\u2018ldi?" },
-      { text: "Izohda raqamini", keyword: true },
-      { text: "yozing." },
-    ],
-    71,
-    86,
-  ),
-
-  // Scene 8 — Outro (86–90s)
-  ...evenly(
-    [{ text: "AiVo \u2014" }, { text: "AI\u2019ni oddiy tilda." }],
-    86,
-    90,
-  ),
 ];
-
-// Helper: scaled start/end in real seconds for the actual (105.3s) audio.
-export const scaledCaptions = captions.map((c) => ({
-  ...c,
-  start: sec(c.start),
-  end: sec(c.end),
-}));

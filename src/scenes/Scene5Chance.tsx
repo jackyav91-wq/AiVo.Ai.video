@@ -11,6 +11,7 @@ import { EMOJI_FONT_FAMILY } from "../loadFont";
 import { SmartImg } from "../components/SmartImg";
 import { StaticNoise } from "../components/StaticNoise";
 import { Sfx } from "../components/Sfx";
+import { NotEqualIcon } from "../components/Arrow";
 import { sec } from "../scenes";
 
 export const Scene5Chance: React.FC = () => {
@@ -138,14 +139,10 @@ export const Scene5Chance: React.FC = () => {
             left: "50%",
             top: "50%",
             transform: `translate(-50%, -50%) scale(${neqScale})`,
-            fontFamily: FONT_LABEL,
-            fontWeight: 800,
-            fontSize: 140,
-            color: COLORS.coral,
-            textShadow: `0 0 30px ${COLORS.coral}`,
+            filter: `drop-shadow(0 0 20px ${COLORS.coral})`,
           }}
         >
-          ≠
+          <NotEqualIcon size={140} color={COLORS.coral} />
         </div>
       )}
 
