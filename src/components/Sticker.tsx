@@ -9,7 +9,7 @@ import { EMOJI_FONT_FAMILY } from "../loadFont";
  */
 export const Sticker: React.FC<{
   appearFrame: number;
-  text: string;
+  text: React.ReactNode;
   bg: string;
   color?: string;
   top: number;
@@ -46,6 +46,9 @@ export const Sticker: React.FC<{
         borderRadius: 48,
         boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
         whiteSpace: "nowrap",
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
       }}
     >
       {text}

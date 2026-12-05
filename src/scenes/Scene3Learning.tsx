@@ -14,6 +14,7 @@ import { Sfx } from "../components/Sfx";
 import { sec } from "../scenes";
 
 const CARD_LABELS = ["mushuk", "tog\u2018", "odam", "somsa"];
+const CARD_EMOJI = ["\uD83D\uDC31", "\u26F0\uFE0F", "\uD83E\uDDCD", "\uD83E\uDD5F"];
 const CARD_COLORS = ["#FF6B5A", "#22D3EE", "#FFD166", "#8CF5A8"];
 
 const Card: React.FC<{
@@ -47,17 +48,22 @@ const Card: React.FC<{
         borderRadius: 24,
         background: CARD_COLORS[idx % CARD_COLORS.length],
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
+        gap: 8,
         transform: `rotate(${rot}deg)`,
         boxShadow: "0 12px 24px rgba(0,0,0,0.4)",
       }}
     >
+      <span style={{ fontSize: 64, fontFamily: EMOJI_FONT_FAMILY }}>
+        {CARD_EMOJI[idx % CARD_EMOJI.length]}
+      </span>
       <span
         style={{
           fontFamily: FONT_LABEL,
           fontWeight: 800,
-          fontSize: 34,
+          fontSize: 22,
           color: "#101225",
         }}
       >
@@ -161,16 +167,21 @@ export const Scene3Learning: React.FC = () => {
           {cardStaticIntensity < 0.95 && (
             <AbsoluteFill
               style={{
+                flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                gap: 10,
                 opacity: 1 - cardStaticIntensity,
               }}
             >
+              <span style={{ fontSize: 84, fontFamily: EMOJI_FONT_FAMILY }}>
+                {CARD_EMOJI[0]}
+              </span>
               <span
                 style={{
                   fontFamily: FONT_LABEL,
                   fontWeight: 800,
-                  fontSize: 34,
+                  fontSize: 28,
                   color: "#101225",
                 }}
               >

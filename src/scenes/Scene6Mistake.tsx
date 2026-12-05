@@ -11,6 +11,7 @@ import { EMOJI_FONT_FAMILY } from "../loadFont";
 import { SmartImg } from "../components/SmartImg";
 import { Sticker } from "../components/Sticker";
 import { Sfx } from "../components/Sfx";
+import { CrossIcon } from "../components/Arrow";
 import { sec } from "../scenes";
 import { FINGER_POINTS, mapFingerToZoomedFrame } from "./fingerConfig";
 
@@ -144,13 +145,10 @@ export const Scene6Mistake: React.FC = () => {
             left: "50%",
             top: "46%",
             transform: `translate(-50%, -50%) scale(${crossScale}) rotate(10deg)`,
-            fontSize: 220,
-            color: COLORS.red,
-            fontWeight: 900,
-            textShadow: `0 0 40px ${COLORS.red}`,
+            filter: `drop-shadow(0 0 30px ${COLORS.red})`,
           }}
         >
-          ✕
+          <CrossIcon size={220} color={COLORS.red} strokeWidth={4} />
         </div>
       )}
 
